@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>学校予定スケジューラ - 時間割＆課題管理</title>
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;700&family=Zen+Kaku+Gothic+New:wght@400;500;700;900&display=swap" rel="stylesheet">
+
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="/css/tokens.css">
+  <link rel="stylesheet" href="/css/reset.css">
+  <link rel="stylesheet" href="/css/base.css">
+  <link rel="stylesheet" href="/css/layout.css">
+  <link rel="stylesheet" href="/css/timetable.css">
+  <link rel="stylesheet" href="/css/tasks.css">
+  <link rel="stylesheet" href="/css/schedules.css">
+  <link rel="stylesheet" href="/css/components.css">
+</head>
+<body>
+
+  <!-- サイトヘッダー -->
+  <header class="site-header">
+    <div class="header-inner">
+      <!-- ブランドロゴ & サイトリンク (wakanaharu.com) -->
+      <a href="https://wakanaharu.com" class="site-brand" target="_blank" rel="noopener noreferrer" title="wakanaharu.com を開く">
+        <div class="brand-icon">📚</div>
+        <div class="brand-text-wrap">
+          <span class="brand-title">School Schedule</span>
+          <span class="brand-subtitle">学校予定スケジューラ</span>
+        </div>
+      </a>
+
+      <!-- ナビゲーションタブ -->
+      <nav class="header-nav" aria-label="メインナビゲーション">
+        <button class="nav-tab is-active" data-target="view-timetable" id="tab-timetable">
+          <span class="nav-tab-icon">📅</span>
+          <span>時間割</span>
+        </button>
+        <button class="nav-tab" data-target="view-tasks" id="tab-tasks">
+          <span class="nav-tab-icon">📝</span>
+          <span>課題・タスク</span>
+        </button>
+        <button class="nav-tab" data-target="view-schedules" id="tab-schedules">
+          <span class="nav-tab-icon">🏛️</span>
+          <span>学校行事・予定</span>
+        </button>
+      </nav>
+
+      <!-- ユーザー情報 & ログアウト -->
+      <div class="header-user">
+        <div id="header-user-display" class="user-badge is-hidden">
+          <span class="user-badge__dot"></span>
+          <span id="user-name-label">ユーザー</span>
+          <button id="logout-btn" class="btn btn-secondary btn-sm user-badge__logout">ログアウト</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- メインコンテンツ -->
+  <main class="main-container">
+    
+    <!-- ビュー 1: 時間割 (Timetable) -->
+    <section id="view-timetable" class="view-section is-active" aria-labelledby="heading-timetable">
+      <div class="section-header">
+        <div class="section-title-wrap">
+          <h1 id="heading-timetable" class="section-title">履修時間割</h1>
+          <span class="section-desc">授業の確認・課題管理、空きコマから新しい授業を登録</span>
+        </div>
+        <div class="section-actions">
+          <button id="add-course-btn" class="btn btn-primary">
+            <span class="btn-icon">+</span> 科目を追加
+          </button>
+        </div>
+      </div>
+
+      <div class="timetable-wrapper">
+        <div id="timetable-grid-container">
+          <!-- JSでグリッドを描画 -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ビュー 2: 課題・タスク (Tasks) -->
+    <section id="view-tasks" class="view-section" aria-labelledby="heading-tasks">
+      <div class="section-header">
+        <div class="section-title-wrap">
+          <h1 id="heading-tasks" class="section-title">課題・レポート一覧</h1>
+          <span class="section-desc">授業に紐づくレポートや小テスト、提出期限・進捗の管理</span>
+        </div>
+        <div class="section-actions">
+          <button id="add-task-btn" class="btn btn-primary">
+            <span class="btn-icon">+</span> 課題を追加
+          </button>
+        </div>
+      </div>
+
+      <div class="tasks-control-bar">
+        <div class="tasks-filters">
+          <div class="filter-btn-group" role="group" aria-label="ステータス絞り込み">
+            <button class="filter-btn is-active" data-filter="all">すべて</button>
+            <button class="filter-btn" data-filter="pending">未完了</button>
+            <button class="filter-btn" data-filter="completed">完了済み</button>
+          </div>
+          <select id="task-filter-course" class="course-filter-select" aria-label="科目フィルター">
+            <option value="">すべての科目</option>
+          </select>
+        </div>
+      </div>
+
+      <div id="tasks-list-container" class="tasks-grid">
+        <!-- JSでタスク一覧を描画 -->
+      </div>
+    </section>
+
+    <!-- ビュー 3: 学校行事・予定 (Academic Schedules) -->
+    <section id="view-schedules" class="view-section" aria-labelledby="heading-schedules">
+      <div class="section-header">
+        <div class="section-title-wrap">
+          <h1 id="heading-schedules" class="section-title">学校行事・予定</h1>
+          <span class="section-desc">定期試験、学校祭、授業振替日、休講予定の確認・登録</span>
+        </div>
+        <div class="section-actions">
+          <button id="add-schedule-btn" class="btn btn-primary">
+            <span class="btn-icon">+</span> 予定を追加
+          </button>
+        </div>
+      </div>
+
+      <div id="schedules-list-container" class="schedules-container">
+        <!-- JSで学事予定を描画 -->
+      </div>
+    </section>
+
+  </main>
+
+  <!-- モーダル: 認証 (ログイン / 新規登録) -->
+  <div id="auth-modal" class="modal-backdrop">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h2 id="auth-modal-title" class="modal-title">ログイン</h2>
+      </div>
+      <form id="auth-form">
+        <div class="modal-body">
+          <div class="form-group">
+            <label class="form-label" for="auth-username">ユーザー名</label>
+            <input type="text" id="auth-username" class="form-input" required autocomplete="username" placeholder="例: gakusei_taro">
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="auth-password">パスワード</label>
+            <input type="password" id="auth-password" class="form-input" required autocomplete="current-password" placeholder="••••••••">
+          </div>
+          <div id="auth-toggle-mode" class="auth-toggle-link">
+            アカウントをお持ちでないですか？ <a href="#" id="switch-to-register">新規登録</a>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="submit" id="auth-submit-btn" class="btn btn-primary btn-block">
+            ログイン
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- モーダル: 科目登録・編集 -->
+  <div id="course-modal" class="modal-backdrop">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h2 id="course-modal-title" class="modal-title">科目の登録</h2>
+        <button class="modal-close-btn" aria-label="閉じる">&times;</button>
+      </div>
+      <form id="course-form">
+        <input type="hidden" id="course-id">
+        <div class="modal-body">
+          <div class="form-group">
+            <label class="form-label" for="course-name">科目名 <span class="required-badge">*</span></label>
+            <input type="text" id="course-name" class="form-input" required placeholder="例: 数学演習, プログラミング基礎">
+          </div>
+          <div class="form-row-2">
+            <div class="form-group">
+              <label class="form-label" for="course-day">曜日 <span class="required-badge">*</span></label>
+              <select id="course-day" class="form-select" required>
+                <option value="1">月曜日</option>
+                <option value="2">火曜日</option>
+                <option value="3">水曜日</option>
+                <option value="4">木曜日</option>
+                <option value="5">金曜日</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="course-period">時限 <span class="required-badge">*</span></label>
+              <select id="course-period" class="form-select" required>
+                <option value="1">1限 (08:50 - 10:20)</option>
+                <option value="2">2限 (10:30 - 12:00)</option>
+                <option value="3">3限 (13:00 - 14:30)</option>
+                <option value="4">4限 (14:40 - 16:10)</option>
+                <option value="5">5限 (16:20 - 17:50)</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-row-2">
+            <div class="form-group">
+              <label class="form-label" for="course-room">教室・実習室</label>
+              <input type="text" id="course-room" class="form-input" placeholder="例: 3-1講義室, 情報演習室">
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="course-instructor">担当教員</label>
+              <input type="text" id="course-instructor" class="form-input" placeholder="例: 山田 教授">
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="course-color">表示テーマカラー</label>
+            <select id="course-color" class="form-select">
+              <option value="#6366f1">インディゴ (標準)</option>
+              <option value="#52796f">抹茶・フォレストグリーン</option>
+              <option value="#14b8a6">ターコイズ・ティール</option>
+              <option value="#f43f5e">ローズレッド</option>
+              <option value="#f59e0b">アンバーオレンジ</option>
+              <option value="#a855f7">パープルバイオレット</option>
+            </select>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary modal-cancel-btn">キャンセル</button>
+          <button type="submit" class="btn btn-primary">保存する</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- モーダル: 授業詳細 & 関連課題 -->
+  <div id="course-detail-modal" class="modal-backdrop">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h2 id="cd-title" class="modal-title">科目詳細</h2>
+        <button class="modal-close-btn" aria-label="閉じる">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div id="cd-info" class="course-detail-meta-box">
+        </div>
+        <div class="course-detail-section-header">
+          <h3 class="course-detail-subtitle">この授業の課題</h3>
+          <button id="cd-add-task-btn" class="btn btn-secondary btn-sm">+ 課題を追加</button>
+        </div>
+        <div id="cd-tasks-list">
+          <!-- JSで関連タスク描画 -->
+        </div>
+      </div>
+      <div class="modal-footer modal-footer--spread">
+        <button id="cd-delete-btn" class="btn btn-danger btn-sm">科目を削除</button>
+        <div class="btn-group-right">
+          <button id="cd-edit-btn" class="btn btn-secondary btn-sm">科目情報を編集</button>
+          <button type="button" class="btn btn-primary btn-sm modal-cancel-btn">閉じる</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- モーダル: 課題・タスク登録・編集 -->
+  <div id="task-modal" class="modal-backdrop">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h2 id="task-modal-title" class="modal-title">課題の追加</h2>
+        <button class="modal-close-btn" aria-label="閉じる">&times;</button>
+      </div>
+      <form id="task-form">
+        <input type="hidden" id="task-id">
+        <div class="modal-body">
+          <div class="form-group">
+            <label class="form-label" for="task-title">課題タイトル <span class="required-badge">*</span></label>
+            <input type="text" id="task-title" class="form-input" required placeholder="例: レポート課題 No.2 (P.34〜38)">
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="task-course-select">対象の授業</label>
+            <select id="task-course-select" class="form-select">
+              <option value="">指定なし (単体タスク)</option>
+            </select>
+          </div>
+          <div class="form-row-2">
+            <div class="form-group">
+              <label class="form-label" for="task-type">種別</label>
+              <select id="task-type" class="form-select">
+                <option value="assignment">提出課題</option>
+                <option value="report">レポート</option>
+                <option value="quiz">小テスト</option>
+                <option value="prep">予習・復習</option>
+                <option value="other">その他</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="task-due">提出期限・締切</label>
+              <input type="datetime-local" id="task-due" class="form-input">
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="task-desc">詳細・提出先・メモ</label>
+            <textarea id="task-desc" class="form-textarea" placeholder="例: 提出先ポータルにPDF形式で提出"></textarea>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary modal-cancel-btn">キャンセル</button>
+          <button type="submit" class="btn btn-primary">保存する</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- モーダル: 学校行事・予定登録 -->
+  <div id="schedule-modal" class="modal-backdrop">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h2 class="modal-title">学校行事・予定の追加</h2>
+        <button class="modal-close-btn" aria-label="閉じる">&times;</button>
+      </div>
+      <form id="schedule-form">
+        <div class="modal-body">
+          <div class="form-group">
+            <label class="form-label" for="schedule-title">行事・予定名 <span class="required-badge">*</span></label>
+            <input type="text" id="schedule-title" class="form-input" required placeholder="例: 前期中間試験, 月曜授業振替日, 開校記念日">
+          </div>
+          <div class="form-row-2">
+            <div class="form-group">
+              <label class="form-label" for="schedule-date">日付 <span class="required-badge">*</span></label>
+              <input type="date" id="schedule-date" class="form-input" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="schedule-type">種別</label>
+              <select id="schedule-type" class="form-select">
+                <option value="exam">定期試験</option>
+                <option value="holiday">休講・休日</option>
+                <option value="substitute">授業振替</option>
+                <option value="event">学校行事・祭</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="schedule-notes">補足・メモ</label>
+            <input type="text" id="schedule-notes" class="form-input" placeholder="例: 午前中の授業のみ対象、提出物あり">
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary modal-cancel-btn">キャンセル</button>
+          <button type="submit" class="btn btn-primary">登録する</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- トースト通知コンテナ -->
+  <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+  <!-- JavaScript エントリポイント -->
+  <script type="module" src="/js/app.js"></script>
+</body>
+</html>

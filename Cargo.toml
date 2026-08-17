@@ -1,0 +1,26 @@
+[package]
+name = "webservice"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+axum = "0.8.9"
+axum-extra = { version = "0.10", features = ["cookie"] }
+tokio = { version = "1", features = ["macros", "rt-multi-thread", "net"] }
+tower-http = { version = "0.6", features = ["fs", "cors", "trace"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+sqlx = { version = "0.9", features = ["sqlite", "runtime-tokio", "macros", "uuid", "chrono"] }
+
+argon2 = "0.5"
+rand_core = { version = "0.6", features = ["std"] }
+uuid = { version = "1", features = ["serde", "v4"] }
+chrono = { version = "0.4", features = ["serde"] }
+time = "0.3"
+dotenvy = "0.15"
+
+[lints.rust]
+warnings = "deny"
+
+[lints.clippy]
+all = "deny"

@@ -1,0 +1,5 @@
+pub mod course_repository;
+pub mod schedule_repository;
+pub mod session_repository;
+pub mod task_repository;
+pub mod user_repository;
