@@ -9,6 +9,7 @@ mod security;
 mod state;
 
 use std::str::FromStr;
+use axum::Router;
 use axum::{extract::DefaultBodyLimit, middleware::from_fn};
 use sqlx::sqlite::{SqliteConnectOptions, SqliteJournalMode, SqlitePoolOptions};
 use tower_http::cors::{Any, CorsLayer};
@@ -74,6 +75,9 @@ async fn main() {
         .fallback_service(ServeDir::new("static"))
         .with_state(state);
 
+    let studytask = Router::new()
+        .nest("/studytask", app);
+
     let listener = tokio::net::TcpListener::bind(format!("0.0.0.0:{}", config.port))
         .await
         .expect("Failed to bind to address");
@@ -83,5 +87,5 @@ async fn main() {
     println!("  Open http://localhost:{} in browser", config.port);
     println!("========================================");
 
-    axum::serve(listener, app).await.unwrap();
+    axum::serve(listener, studytask).await.unwrap();
 }
