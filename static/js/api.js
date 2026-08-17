@@ -1,6 +1,7 @@
 // API クライアントモジュール (HttpOnly Cookie 認証対応)
 
 const USERNAME_KEY = 'school_service_username';
+const API_BASE = '/studytask';
 
 export function setCurrentUsername(username) {
   if (username) {
@@ -24,7 +25,7 @@ export async function apiRequest(path, options = {}) {
     ...(options.headers || {}),
   };
 
-  const response = await fetch(path, {
+  const response = await fetch(`${API_BASE}${path}`, {
     ...options,
     headers,
     credentials: 'same-origin', // HttpOnly Cookie を同一オリジンで送受信
