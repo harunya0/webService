@@ -45,11 +45,11 @@
 ### 1. 環境変数の設定 (任意)
 ```env
 DATABASE_URL=sqlite://taskdb.db?mode=rwc
-PORT=8080
+PORT=5000
 ```
 
 ### 2. サーバー起動
 ```bash
 cargo run
 ```
-起動後、ブラウザで [http://localhost:8080](http://localhost:8080) にアクセスします。
+起動後、ブラウザで [http://localhost:5000](http://localhost:5000) にアクセスします。

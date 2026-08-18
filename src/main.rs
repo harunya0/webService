@@ -36,7 +36,7 @@ async fn main() {
         .foreign_keys(true);
 
     let pool = SqlitePoolOptions::new()
-        .max_connections(10)
+        .max_connections(4)
         .connect_with(connection_options)
         .await
         .expect("Failed to create SQLite connection pool");

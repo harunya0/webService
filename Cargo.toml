@@ -7,10 +7,10 @@ edition = "2024"
 axum = "0.8.9"
 axum-extra = { version = "0.10", features = ["cookie"] }
 tokio = { version = "1", features = ["macros", "rt-multi-thread", "net"] }
-tower-http = { version = "0.6", features = ["fs", "cors", "trace"] }
+tower-http = { version = "0.6", features = ["fs", "cors"] }
 serde = { version = "1", features = ["derive"] }
 serde_json = "1"
-sqlx = { version = "0.9", features = ["sqlite", "runtime-tokio", "macros", "uuid", "chrono"] }
+sqlx = { version = "0.9", features = ["sqlite", "runtime-tokio", "macros", "chrono"] }
 
 argon2 = "0.5"
 rand_core = { version = "0.6", features = ["std"] }
@@ -24,3 +24,10 @@ warnings = "deny"
 
 [lints.clippy]
 all = "deny"
+
+[profile.release]
+opt-level = "z"
+lto = "thin"
+codegen-units = 1
+strip = "symbols"
+panic = "abort"
